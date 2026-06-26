@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusFile — Honest reviews of India's government institutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F4F4F9; --card:#FFFFFF;
+    --ink:#111424; --ink-soft:#4B526D; --ink-faint:#838A9F;
+    --line:#E2E4EC; --line-soft:#F0F1F5;
+    --indigo:#3D46F2; --indigo-deep:#2127A1; --indigo-tint:#EDEEFF;
+    --saffron:#E87A00; --saffron-soft:#FFF2E5;
+    --green:#00A36C; --green-soft:#E0FAF1;
+    --red:#E03E3E; --red-soft:#FCE8E8;
+    --shadow:0 2px 8px rgba(17,20,36,.04), 0 12px 32px rgba(17,20,36,.04);
+    --shadow-lg:0 16px 48px rgba(17,20,36,.08);
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--paper); color:var(--ink);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.display{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--saffron-soft)}
+  
+  .hidden { display: none !important; }
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .bar{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700; cursor:pointer;}
+  .seal{
+    width:42px;height:42px;border-radius:10px;flex:none;display:grid;place-items:center;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+    color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:18px;
+    box-shadow: 0 4px 12px rgba(61, 70, 242, 0.3);
+  }
+  .brand b{font-family:'Space Grotesk';font-size:22px;letter-spacing:-.03em}
+  .brand span{display:block;font-size:11px;color:var(--ink-faint);font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-top:-2px}
+  .bar .spacer{flex:1}
+  
+  .btn{
+    border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;
+    transition:all .15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--indigo);color:#fff; box-shadow: 0 4px 12px rgba(61,70,242,.25);}
+  .btn-primary:hover{background:var(--indigo-deep); box-shadow: 0 6px 16px rgba(61,70,242,.35);}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink); color:var(--ink); background:#fff}
+
+  /* ---------- Tags ---------- */
+  .tag{font-size:11px;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:50px; text-transform:uppercase;}
+  .tag.IIT{background:var(--indigo-tint);color:var(--indigo-deep)}
+  .tag.NIT{background:var(--green-soft);color:#007A50}
+  .tag.IIIT{background:var(--saffron-soft);color:#B35F00}
+  .tag.Other{background:#E2E4EC;color:var(--ink-soft)}
+  
+  /* ---------- VIEW 1: Discovery (Home) ---------- */
+  .hero{max-width:1200px;margin:0 auto;padding:60px 24px 40px;position:relative; text-align:center;}
+  .hero-badge{display:inline-block; padding:6px 14px; background:var(--card); border:1px solid var(--line); border-radius:50px; font-size:12px; font-weight:600; color:var(--indigo); margin-bottom:16px; box-shadow:var(--shadow);}
+  .hero h1{font-size:clamp(36px,5.5vw,64px);line-height:1.1;margin:0 auto 16px;max-width:18ch}
+  .hero p.lede{font-size:18px;color:var(--ink-soft);max-width:56ch; margin:0 auto 40px;}
+  
+  .main-search{
+    max-width: 640px; margin: 0 auto 40px; position: relative;
+  }
+  .main-search input{
+    width: 100%; padding: 20px 24px 20px 54px; border: 2px solid transparent;
+    border-radius: 16px; font-size: 16px; box-shadow: var(--shadow);
+    background: var(--card); transition: all 0.2s; font-family: inherit;
+  }
+  .main-search input:focus{outline:none; border-color:var(--indigo); box-shadow: var(--shadow-lg);}
+  .main-search svg{position:absolute; left:22px; top:20px; color:var(--ink-faint); width: 22px; height: 22px;}
+
+  .grid-wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px;}
+  .grid-title{font-size:20px; margin-bottom:20px; color:var(--ink-soft);}
+  .college-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));gap:24px;}
+  
+  .c-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;
+    box-shadow:var(--shadow);transition:all .2s ease; cursor:pointer;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .c-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--indigo-tint);}
+  .c-card-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .c-card-title{font-size:22px; font-weight:700; line-height: 1.2; margin-bottom: 6px;}
+  .c-card-loc{font-size:14px; color:var(--ink-soft);}
+  .c-card-stats{display:flex; gap:20px; padding-top:16px; border-top:1px solid var(--line-soft); margin-top:auto;}
+  .c-stat{font-size:12px; color:var(--ink-faint); display:flex; flex-direction:column; gap:2px; text-transform:uppercase; font-weight:600; letter-spacing:0.02em;}
+  .c-stat b{color:var(--ink); font-size:16px; font-family:'Space Grotesk'; font-weight:700;}
+  .c-stat b.star{color:var(--saffron);}
+
+  /* ---------- VIEW 2: College Detail ---------- */
+  .col-header{
+    background: var(--card); border-bottom: 1px solid var(--line); padding: 40px 24px 0; margin-bottom: 30px;
+  }
+  .col-header-inner{max-width:1200px; margin:0 auto; position: relative;}
+  .back-btn{
+    font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; display: inline-flex; align-items: center; gap: 6px; cursor:pointer; font-weight:500;
+  }
+  .back-btn:hover{color: var(--indigo);}
+  .col-title-area{display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;}
+  .col-title h1{font-size: 42px; margin-bottom: 12px; line-height:1.1;}
+  .col-meta{display: flex; gap: 16px; align-items: center; font-size: 15px; color: var(--ink-soft); margin-bottom: 30px; flex-wrap:wrap;}
+  
+  /* Tabs */
+  .tabs{display: flex; gap: 32px; border-bottom: 1px solid var(--line-soft); margin-top: 20px;}
+  .tab{
+    padding: 14px 0; font-size: 16px; font-weight: 600; color: var(--ink-faint); 
+    border-bottom: 3px solid transparent; cursor: pointer; transition: color 0.2s;
+  }
+  .tab:hover{color: var(--ink);}
+  .tab.active{color: var(--indigo); border-bottom-color: var(--indigo);}
+
+  /* College View Layout */
+  .col-layout{max-width:1200px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+  
+  /* Sidebar info cards */
+  .info-widget{background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);}
+  .info-widget h3{font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); margin-bottom: 20px;}
+  .info-row{display: flex; justify-content: space-between; font-size: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line-soft);}
+  .info-row:last-child{border-bottom: none; padding-bottom: 0;}
+  .info-row span{color: var(--ink-soft);}
+  .info-row b{color: var(--ink); text-align: right; max-width: 60%; font-weight:600;}
+  
+  /* Filters */
+  .fgroup{margin-bottom:20px}
+  .fgroup>label{display:block; font-size:13px; font-weight:600; color:var(--ink-soft); margin-bottom:8px}
+  select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;
+    font-family:inherit;background:var(--paper);color:var(--ink);appearance:none;cursor:pointer;
+  }
+  select:focus{outline:none;border-color:var(--indigo); background:#fff;}
+
+  /* Review Cards */
+  .cards{display:flex;flex-direction:column;gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);}
+  .card-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+  .inst-line h3{font-size:20px;font-weight:700; margin-bottom:4px;}
+  .inst-meta-rev{font-size:14px;color:var(--ink-soft); font-weight: 500;}
+  
+  .admit-badge{
+    display:inline-flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--line); 
+    padding:8px 12px; border-radius:8px; margin-top:16px; font-size:13px; color:var(--ink-soft);
+  }
+  .admit-badge b{color:var(--ink); font-family:'Space Grotesk';}
+  .admit-divider{width:1px; height:12px; background:var(--line); display:inline-block;}
+
+  .stamp{
+    width:60px;height:60px;flex:none;border-radius:12px;display:grid;place-items:center;text-align:center;
+    background:var(--saffron-soft); color:var(--saffron); border:1px solid #FAD1A5;
+  }
+  .stamp.s5{background:var(--green-soft);color:var(--green); border-color:#B3EAD6;}
+  .stamp.s4{background:var(--indigo-tint);color:var(--indigo); border-color:#D2D6FA;}
+  .stamp.s2,.stamp.s1{background:var(--red-soft);color:var(--red); border-color:#F5BDBD;}
+  .stamp .num{font-family:'Space Grotesk';font-weight:700;font-size:20px;line-height:1}
+
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .pc div{font-size:14px;padding:16px;border-radius:12px;line-height:1.6}
+  .pc .pros{background:var(--green-soft); border:1px solid #E0FAF1;}
+  .pc .cons{background:var(--red-soft); border:1px solid #FCE8E8;}
+  .pc .lab{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .pc .pros .lab{color:#007A50}
+  .pc .cons .lab{color:#B22020}
+  
+  .review-section-title{font-size:16px; font-weight:700; margin:24px 0 8px; color:var(--ink);}
+  .body-txt{font-size:15px;color:var(--ink-soft);line-height:1.7;}
+  
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--line-soft);flex-wrap:wrap;gap:10px}
+  .author{font-size:14px;color:var(--ink-faint)}
+  .author b{color:var(--ink);font-weight:600}
+
+  /* Modals */
+  .scrim{position:fixed;inset:0;background:rgba(17,20,36,.6);backdrop-filter:blur(4px);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+  .scrim.open{display:flex}
+  .modal{background:var(--card);border-radius:24px;width:100%;max-width:480px;box-shadow:var(--shadow-lg);overflow:hidden; position:relative; margin:auto;}
+  .modal.wide{max-width:760px}
+  .modal-head{padding:32px 32px 0}
+  .modal-body{padding:24px 32px 32px}
+  .modal-section{margin-bottom:28px; padding-bottom:28px; border-bottom:1px solid var(--line-soft);}
+  .modal-section:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .m-kicker{font-size:12px; font-weight:700; color:var(--indigo); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:16px;}
+  
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
+  .field input, .field textarea, .field select{
+    width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:15px;
+    font-family:inherit;background:var(--paper);color:var(--ink); transition:all 0.2s;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--indigo);background:#fff; box-shadow:0 0 0 3px var(--indigo-tint);}
+  .field textarea{min-height:100px; resize:vertical;}
+  
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .modal-foot{display:flex;gap:12px;margin-top:10px; justify-content:flex-end;}
+  .modal-foot .btn{padding:14px 24px; font-size:15px;}
+  .x{position:absolute;top:24px;right:24px;font-size:28px;cursor:pointer; color:var(--ink-faint); line-height:1;}
+  .x:hover{color:var(--ink);}
+  
+  .privacy-note{font-size:12px; color:var(--ink-faint); margin-top:8px; display:flex; align-items:center; gap:6px;}
+  .rate-stars{display:flex;gap:8px; margin-top:8px;}
+  .rate-stars button{font-size:28px;color:var(--line); cursor:pointer; transition:color 0.2s;}
+  .rate-stars button.on{color:var(--saffron);}
+
+  /* Toast */
+  #toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:50px;font-size:15px;font-weight:500;box-shadow:var(--shadow-lg);z-index:120;opacity:0;transition:all .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+  #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  
+  @media(max-width:840px){
+    .col-layout{grid-template-columns:1fr}
+    .pc{grid-template-columns:1fr}
+    .col-title-area{flex-direction: column; align-items: flex-start;}
+    .row2, .row3 {grid-template-columns: 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <div class="brand" onclick="goHome()">
+      <div class="seal">CF</div>
+      <div><b>CampusFile</b><span>Verified Institute Reviews</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div id="authArea"></div>
+  </div>
+</header>
+
+<!-- VIEW 1: DISCOVERY (HOME) -->
+<div id="viewDiscovery">
+  <section class="hero">
+    <div class="hero-badge">✨ 100% Student Verified Data</div>
+    <h1>The real report card on India's top institutes.</h1>
+    <p class="lede">Browse detailed, honest reviews covering academics, campus life, hidden fees, and true placement records.</p>
+    
+    <div class="main-search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
+      <input id="mainSearchInput" type="text" placeholder="Search IIT Bombay, NIT Trichy, departments..." autocomplete="off"/>
+    </div>
+  </section>
+
+  <div class="grid-wrap">
+    <h3 class="grid-title">Popular Institutes</h3>
+    <div class="college-grid" id="collegeGrid">
+      <!-- Injected via JS -->
+    </div>
+  </div>
+</div>
+
+<!-- VIEW 2: COLLEGE DETAIL -->
+<div id="viewCollege" class="hidden">
+  <div class="col-header">
+    <div class="col-header-inner">
+      <div class="back-btn" onclick="goHome()">← Back to Directory</div>
+      <div class="col-title-area">
+        <div class="col-title">
+          <h1 id="cdName">IIT Bombay</h1>
+          <div class="col-meta">
+            <span id="cdType" class="tag IIT">IIT</span>
+            <span id="cdLocation">📍 Mumbai, Maharashtra</span>
+            <span id="cdEst">Established 1958</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="openReviewForCurrentCollege()" style="font-size:15px; padding:12px 24px;">✎ Write a Review</button>
+      </div>
+      
+      <div class="tabs">
+        <div class="tab active" data-tab="reviews">Student Reviews</div>
+        <div class="tab" data-tab="overview">Institute Overview</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-layout">
+    <!-- Sidebar -->
+    <aside>
+      <div id="sidebarReviews">
+        <div class="info-widget">
+          <h3>Filter Reviews</h3>
+          <div class="fgroup">
+            <label>Department / Branch</label>
+            <select id="deptSelect"><option value="All">All Branches</option></select>
+          </div>
+          <div class="fgroup">
+            <label>Admission Route</label>
+            <select id="examSelect">
+              <option value="All">All Exams</option>
+              <option value="JEE Advanced">JEE Advanced</option>
+              <option value="JEE Main">JEE Main</option>
+              <option value="GATE">GATE</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Sort By</label>
+            <select id="sortSelect">
+              <option value="newest">Newest first</option>
+              <option value="highest">Highest rated</option>
+              <option value="lowest">Lowest rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div id="sidebarOverview" class="hidden">
+        <div class="info-widget">
+          <h3>Quick Facts</h3>
+          <div class="info-row"><span>NIRF Ranking</span><b id="qfNirf">#3 (Engg)</b></div>
+          <div class="info-row"><span>Avg. Fees/Sem</span><b id="qfFees">₹ 1.2L</b></div>
+          <div class="info-row"><span>Campus Size</span><b id="qfSize">550 Acres</b></div>
+          <div class="info-row"><span>Highest CTC</span><b id="qfCtc">₹ 1.5 Cr+</b></div>
+          <div class="info-row"><span>Hostels</span><b id="qfHostels">18 Blocks</b></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+      <div id="tabContentReviews">
+        <div class="cards" id="reviewCards">
+          <!-- Reviews Injected Here -->
+        </div>
+      </div>
+      
+      <div id="tabContentOverview" class="hidden">
+        <div class="info-widget" style="margin-bottom:24px;">
+          <h3>About the Institute</h3>
+          <p class="body-txt" id="cdAbout" style="margin-top: 8px;">Loading...</p>
+        </div>
+        
+        <div class="info-widget">
+          <h3>Top Cutoffs (Closing Ranks)</h3>
+          <div id="qfCutoffs">
+             <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- 1. Admin Login Modal -->
+<div class="scrim" id="authScrim">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="x" data-close>×</button>
+      <h2 id="authTitle">Admin Login</h2>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Username</label><input id="auEmail" type="text" placeholder="admin"/></div>
+      <div class="field"><label>Password</label><input id="auPass" type="password" placeholder="••••••••"/></div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="authSubmit" style="width:100%">Log In</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Bypass Write Review Modal -->
+<div class="scrim" id="reviewScrim">
+  <div class="modal wide">
+    <div class="modal-head">
+      <button class="x" data-close>×</button>
+      <h2>Add your review</h2>
+    </div>
+    <div class="modal-body">
+      
+      <!-- Section 1: Personal (Private) -->
+      <div class="modal-section">
+        <div class="m-kicker">1. Personal Info (Kept Private)</div>
+        <div class="row3">
+          <div class="field"><label>Full Name</label><input id="rvName" placeholder="Rahul Sharma"/></div>
+          <div class="field"><label>Email</label><input id="rvEmail" type="email" placeholder="rahul@example.com"/></div>
+          <div class="field"><label>Contact No.</label><input id="rvContact" placeholder="+91 98765 43210"/></div>
+        </div>
+        <div class="privacy-note">🔒 Email and Contact will never be displayed publicly.</div>
+      </div>
+
+      <!-- Section 2: Admission Data -->
+      <div class="modal-section">
+        <div class="m-kicker">2. Academic Profile</div>
+        <div class="row2">
+          <div class="field"><label>Institute</label><input id="rvInstName" disabled style="background:var(--line-soft);"/></div>
+          <div class="field"><label>Department / Branch</label><input id="rvBranch" placeholder="e.g. Mechanical Engineering"/></div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label>Admitting Exam</label>
+            <select id="rvExam">
+              <option value="JEE Advanced">JEE Advanced</option>
+              <option value="JEE Main">JEE Main</option>
+              <option value="GATE">GATE</option>
+              <option value="State CET">State CET</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Exam Rank (AIR)</label><input id="rvRank" type="number" placeholder="e.g. 1450"/></div>
+          <div class="field"><label>Exam Score</label><input id="rvScore" placeholder="e.g. 210/360"/></div>
+        </div>
+      </div>
+
+      <!-- Section 3: The Review -->
+      <div class="modal-section">
+        <div class="m-kicker">3. Your Experience</div>
+        
+        <div class="field">
+          <label>Overall Rating</label>
+          <div class="rate-stars" id="rvRatingStars">
+            <button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field"><label>Pros (What worked?)</label><textarea id="rvPros" placeholder="Great labs, friendly seniors, amazing fest culture..."></textarea></div>
+          <div class="field"><label>Cons (What needs fixing?)</label><textarea id="rvCons" placeholder="Strict attendance, mediocre mess food, outdated curriculum..."></textarea></div>
+        </div>
+        <div class="field"><label>Overall Experience</label><textarea id="rvBody" placeholder="Summarize your 4 years. How did it change you? Would you recommend it?" style="min-height:120px"></textarea></div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button class="btn btn-primary" id="rvSubmit">Publish Review</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">✓ <span id="toastMsg"></span></div>
+
+<script>
+/* ============================================================
+   ENHANCED DUMMY DATABASE 
+   ============================================================ */
+const DB = {
+  institutions: [
+    { 
+      id:'iitb', name:'IIT Bombay', type:'IIT', location:'Mumbai, Maharashtra',
+      nirf: '#3 (Engineering)', est: '1958',
+      fees:'₹ 1.2L / Sem', size:'550 Acres', highestCTC:'₹ 1.5 Cr+', hostels: '18 Blocks',
+      about: 'Established in 1958, IIT Bombay is recognized worldwide as a leader in the field of engineering education and research. It is known for its strong startup culture, the famous Mood Indigo fest, and rigorous academics.',
+      departments: ['Computer Science', 'Electrical Engineering', 'Mechanical Engineering', 'Aerospace Engineering'],
+      cutoffs: { 'Computer Science': 'AIR 1 - 68 (JEE Adv)', 'Electrical Engineering': 'AIR 69 - 481 (JEE Adv)' }
+    },
+    { 
+      id:'nitt', name:'NIT Trichy', type:'NIT', location:'Tiruchirappalli, Tamil Nadu',
+      nirf: '#9 (Engineering)', est: '1964',
+      fees:'₹ 75K / Sem', size:'800 Acres', highestCTC:'₹ 52 LPA', hostels: '22 Blocks',
+      about: 'National Institute of Technology Tiruchirappalli is a public technical and research university. It boasts the best placement records among all NITs and has a highly active student club ecosystem.',
+      departments: ['Computer Science', 'Electronics & Comm.', 'Instrumentation & Control'],
+      cutoffs: { 'Computer Science': '99.8+ %ile (JEE Main)', 'Electronics': '99.4+ %ile (JEE Main)' }
+    }
+  ],
+  reviews: [
+    { id:1, instId:'iitb', rating:5, 
+      exam: 'JEE Advanced', rank: '420', score: '245/360',
+      pros:'World-class peer group, incredible research exposure, the brand opens every door. The tinkerers lab is open 24/7.',
+      cons:'Grading can be brutal and the mess food gets repetitive fast. Powai rent is crazy if you move out.',
+      body:'Four years that genuinely changed how I think. The freedom to work on any project, the seniors, the clubs — Powai is a bubble but a brilliant one. Placements are heavily skewed towards CS/Elec, but core branches have great higher-ed scopes.',
+      branch:'Electrical Engineering', batch:2024, date:'2025-11-18', author:'Aditya S.' },
+    { id:2, instId:'nitt', rating:4, 
+      exam: 'JEE Main', rank: '1205', score: '99.9 %ile',
+      pros:'Best placements among NITs, fantastic clubs (Spider/Delta), strong work-hard-play-hard vibe.',
+      cons:'Attendance rules (75%) are strict. Trichy heat is something you adjust to over time.',
+      body:'Honestly punches above its weight. Festember and Pragyan are legendary. The alumni network is incredibly responsive. If you get CS/IT here, do not think twice.',
+      branch:'Computer Science', batch:2025, date:'2026-01-05', author:'Karthik V.' }
+  ]
+};
+
+/* ============================================================
+   APP STATE & ROUTING
+   ============================================================ */
+let isAdmin = false;
+let currentInstId = null;
+let currentDraftRating = 5; // Default for modal
+const filters = { dept:'All', exam:'All', sort:'newest' };
+
+function goHome() {
+  currentInstId = null;
+  document.getElementById('viewDiscovery').classList.remove('hidden');
+  document.getElementById('viewCollege').classList.add('hidden');
+  renderHome();
+}
+
+function goToCollege(id) {
+  currentInstId = id;
+  document.getElementById('viewDiscovery').classList.add('hidden');
+  document.getElementById('viewCollege').classList.remove('hidden');
+  
+  // Reset filters
+  filters.dept = 'All'; filters.exam = 'All'; filters.sort = 'newest';
+  document.getElementById('deptSelect').value = 'All';
+  document.getElementById('examSelect').value = 'All';
+  document.getElementById('sortSelect').value = 'newest';
+  
+  switchTab('reviews');
+  renderCollegePage();
+}
+
+/* ============================================================
+   RENDER: DISCOVERY VIEW
+   ============================================================ */
+function renderHome(searchQuery = '') {
+  const grid = document.getElementById('collegeGrid');
+  let insts = DB.institutions;
+  
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    insts = insts.filter(i => i.name.toLowerCase().includes(q) || i.location.toLowerCase().includes(q) || i.departments.some(d=>d.toLowerCase().includes(q)));
+  }
+
+  grid.innerHTML = insts.map(inst => {
+    const revs = DB.reviews.filter(r => r.instId === inst.id);
+    const avg = revs.length ? (revs.reduce((a,b)=>a+b.rating,0)/revs.length).toFixed(1) : 'New';
+    
+    return `
+      <div class="c-card" onclick="goToCollege('${inst.id}')">
+        <div class="c-card-top">
+          <div>
+            <div class="c-card-title">${inst.name}</div>
+            <div class="c-card-loc">${inst.location}</div>
+          </div>
+          <span class="tag ${inst.type}">${inst.type}</span>
+        </div>
+        <div class="c-card-stats">
+          <div class="c-stat"><span>Rating</span><b class="star">★ ${avg}</b></div>
+          <div class="c-stat"><span>Reviews</span><b>${revs.length}</b></div>
+          <div class="c-stat"><span>Highest CTC</span><b>${inst.highestCTC}</b></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('mainSearchInput').oninput = (e) => renderHome(e.target.value);
+
+/* ============================================================
+   RENDER: COLLEGE DETAIL VIEW
+   ============================================================ */
+function renderCollegePage() {
+  const inst = DB.institutions.find(i => i.id === currentInstId);
+
+  // Header Data
+  document.getElementById('cdName').textContent = inst.name;
+  document.getElementById('cdType').className = `tag ${inst.type}`;
+  document.getElementById('cdType').textContent = inst.type;
+  document.getElementById('cdLocation').textContent = `📍 ${inst.location}`;
+  document.getElementById('cdEst').textContent = `Est. ${inst.est}`;
+  
+  // Overview Data
+  document.getElementById('qfNirf').textContent = inst.nirf;
+  document.getElementById('qfFees').textContent = inst.fees;
+  document.getElementById('qfSize').textContent = inst.size;
+  document.getElementById('qfCtc').textContent = inst.highestCTC;
+  document.getElementById('qfHostels').textContent = inst.hostels;
+  document.getElementById('cdAbout').textContent = inst.about;
+  
+  document.getElementById('qfCutoffs').innerHTML = Object.entries(inst.cutoffs).map(([dept, cut]) => 
+    `<div class="info-row" style="flex-direction:column; gap:6px; align-items:flex-start;">
+      <span style="font-size:13px; color:var(--ink); font-weight:600;">${dept}</span>
+      <b style="text-align:left; max-width:100%; color:var(--ink-soft); font-weight:500;">${cut}</b>
+    </div>`
+  ).join('');
+
+  // Department Filters
+  const deptSelect = document.getElementById('deptSelect');
+  deptSelect.innerHTML = `<option value="All">All Branches</option>` + 
+    inst.departments.map(d => `<option value="${d}">${d}</option>`).join('');
+
+  renderReviews();
+}
+
+function renderReviews() {
+  let revs = DB.reviews.filter(r => r.instId === currentInstId);
+  
+  if (filters.dept !== 'All') revs = revs.filter(r => r.branch === filters.dept);
+  if (filters.exam !== 'All') revs = revs.filter(r => r.exam === filters.exam);
+  
+  revs.sort((a,b) => {
+    if (filters.sort === 'newest') return new Date(b.date) - new Date(a.date);
+    if (filters.sort === 'highest') return b.rating - a.rating;
+    if (filters.sort === 'lowest') return a.rating - b.rating;
+  });
+
+  const container = document.getElementById('reviewCards');
+  if (revs.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding: 60px; color: var(--ink-faint); background:var(--card); border:1px solid var(--line); border-radius:var(--r);">No reviews match these filters.</div>`;
+    return;
+  }
+
+  container.innerHTML = revs.map(r => `
+    <article class="card">
+      <div class="card-top">
+        <div>
+          <div class="inst-line"><h3>${r.branch}</h3></div>
+          <div class="inst-meta-rev">Reviewed by <b>${r.author}</b></div>
+          <div class="admit-badge">
+            Via ${r.exam} 
+            ${r.rank ? `<span class="admit-divider"></span> Rank: <b>${r.rank}</b>` : ''}
+            ${r.score ? `<span class="admit-divider"></span> Score: <b>${r.score}</b>` : ''}
+          </div>
+        </div>
+        <div class="stamp s${r.rating}"><div><div class="num">${r.rating}/5</div></div></div>
+      </div>
+      
+      <div class="pc">
+        <div class="pros"><span class="lab">+ Pros</span>${r.pros}</div>
+        <div class="cons"><span class="lab">– Cons</span>${r.cons}</div>
+      </div>
+      
+      <div class="review-section-title">Overall Experience</div>
+      <p class="body-txt">${r.body}</p>
+      
+      <div class="card-foot">
+        <div class="author">Posted on ${new Date(r.date).toLocaleDateString('en-IN', {month:'long', day:'numeric', year:'numeric'})}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// Filter Listeners
+document.getElementById('deptSelect').onchange = (e) => { filters.dept = e.target.value; renderReviews(); };
+document.getElementById('examSelect').onchange = (e) => { filters.exam = e.target.value; renderReviews(); };
+document.getElementById('sortSelect').onchange = (e) => { filters.sort = e.target.value; renderReviews(); };
+
+/* ============================================================
+   TAB SWITCHING LOGIC
+   ============================================================ */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => switchTab(tab.dataset.tab);
+});
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+
+  if(tabName === 'reviews') {
+    document.getElementById('sidebarReviews').classList.remove('hidden');
+    document.getElementById('tabContentReviews').classList.remove('hidden');
+    document.getElementById('sidebarOverview').classList.add('hidden');
+    document.getElementById('tabContentOverview').classList.add('hidden');
+  } else {
+    document.getElementById('sidebarReviews').classList.add('hidden');
+    document.getElementById('tabContentReviews').classList.add('hidden');
+    document.getElementById('sidebarOverview').classList.remove('hidden');
+    document.getElementById('tabContentOverview').classList.remove('hidden');
+  }
+}
+
+/* ============================================================
+   AUTH & WRITE REVIEW BYPASS
+   ============================================================ */
+function renderAuth() {
+  const a = document.getElementById('authArea');
+  if(isAdmin) {
+    a.innerHTML = `<span style="font-size:13px; font-weight:600; color:var(--indigo);">Admin Mode Active</span>
+                   <button class="btn btn-ghost" onclick="isAdmin=false; renderAuth(); toast('Logged out');" style="margin-left:12px; padding: 6px 12px; font-size: 12px;">Log Out</button>`;
+  } else {
+    a.innerHTML = `<button class="btn btn-ghost" onclick="document.getElementById('authScrim').classList.add('open')">Admin Login</button>`;
+  }
+}
+
+document.getElementById('authSubmit').onclick = () => {
+  const u = document.getElementById('auEmail').value;
+  const p = document.getElementById('auPass').value;
+  if(u === 'admin' && p === 'admin') {
+    isAdmin = true;
+    closeModals();
+    renderAuth();
+    toast('Admin logged in');
+  } else {
+    toast('Invalid credentials. Use admin/admin');
+  }
+};
+
+// BYPASS LOGIN FOR REVIEW
+function openReviewForCurrentCollege() {
+  const inst = DB.institutions.find(i => i.id === currentInstId);
+  document.getElementById('rvInstName').value = inst.name;
+  
+  // Clear previous inputs
+  document.querySelectorAll('#reviewScrim input, #reviewScrim textarea').forEach(el => el.value = '');
+  document.getElementById('rvInstName').value = inst.name; // re-set disabled input
+  
+  // Set default stars
+  currentDraftRating = 5;
+  updateStarsUI();
+
+  document.getElementById('reviewScrim').classList.add('open');
+}
+
+// Star Rating UI logic
+const starBtns = document.querySelectorAll('#rvRatingStars button');
+starBtns.forEach(btn => {
+  btn.onclick = (e) => {
+    e.preventDefault();
+    currentDraftRating = parseInt(btn.dataset.v);
+    updateStarsUI();
+  };
+});
+function updateStarsUI() {
+  starBtns.forEach(b => {
+    b.classList.toggle('on', parseInt(b.dataset.v) <= currentDraftRating);
+  });
+}
+updateStarsUI(); // init
+
+document.getElementById('rvSubmit').onclick = () => {
+  // Grab values
+  const name = document.getElementById('rvName').value || 'Anonymous';
+  const branch = document.getElementById('rvBranch').value || 'General';
+  const exam = document.getElementById('rvExam').value;
+  const rank = document.getElementById('rvRank').value;
+  const score = document.getElementById('rvScore').value;
+  const pros = document.getElementById('rvPros').value || 'None specified.';
+  const cons = document.getElementById('rvCons').value || 'None specified.';
+  const body = document.getElementById('rvBody').value || 'No detailed experience provided.';
+
+  // Push to local DB array
+  DB.reviews.unshift({
+    id: Date.now(), 
+    instId: currentInstId, 
+    rating: currentDraftRating,
+    exam: exam, rank: rank, score: score,
+    pros: pros, cons: cons, body: body,
+    branch: branch, 
+    date: new Date().toISOString().slice(0,10), 
+    author: name
+  });
+  
+  closeModals();
+  renderCollegePage(); // Refresh list to show new review
+  toast('Review published successfully!');
+};
+
+function closeModals() { document.querySelectorAll('.scrim').forEach(s => s.classList.remove('open')); }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModals);
+
+let toastT;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show'); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Boot
+renderAuth();
+goHome(); 
+</script>
+</body>
+</html>
