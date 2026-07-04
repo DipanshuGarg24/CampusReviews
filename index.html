@@ -311,6 +311,42 @@ header.site.scrolled { box-shadow: var(--shadow-sm); }
 .pc-mini-item.pro .pc-mini-label { color: #007A50; }
 .pc-mini-item.con .pc-mini-label { color: #B22020; }
 
+/* ─── HOME HERO DECORATION ─── */
+.hero { position: relative; z-index: 1; }
+.hero::before, .hero::after { content:''; position:absolute; border-radius:50%; filter: blur(70px); z-index:-1; pointer-events:none; }
+.hero::before { width: 380px; height: 380px; background: radial-gradient(circle, rgba(61,70,242,.16), transparent 70%); top: -80px; right: 2%; }
+.hero::after { width: 320px; height: 320px; background: radial-gradient(circle, rgba(0,163,108,.12), transparent 70%); bottom: -60px; left: 4%; }
+.cat-pill .pill-go { opacity: .55; font-size: 11px; margin-left: 1px; }
+
+/* ─── CATEGORY LANDING PAGE ─── */
+.cat-hero {
+  position: relative; overflow: hidden;
+  padding: 60px 28px 52px;
+  background: linear-gradient(135deg, var(--cat-color, var(--indigo)), var(--cat-color-deep, var(--indigo-deep)));
+  transition: background .3s ease;
+}
+.cat-hero-blob { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; background: #fff; }
+.cat-hero-blob1 { width: 340px; height: 340px; top: -120px; right: -60px; opacity: .3; }
+.cat-hero-blob2 { width: 260px; height: 260px; bottom: -100px; left: 8%; opacity: .16; }
+.cat-hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.cat-hero-icon {
+  width: 60px; height: 60px; border-radius: 16px; margin-bottom: 20px;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(10px); display: grid; place-items: center; font-size: 30px;
+}
+.cat-hero h1 { color: #fff; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; max-width: 20ch; margin-bottom: 14px; }
+.cat-hero-desc { color: rgba(255,255,255,.85); font-size: 16px; line-height: 1.65; max-width: 64ch; margin-bottom: 32px; }
+.cat-hero-stats {
+  display: flex; flex-wrap: wrap; gap: 0;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px; padding: 20px 10px; backdrop-filter: blur(12px);
+  max-width: 760px;
+}
+.cat-hero-stat { flex: 1; min-width: 130px; text-align: center; padding: 0 14px; position: relative; }
+.cat-hero-stat + .cat-hero-stat::before { content: ''; position: absolute; left: 0; top: 15%; height: 70%; width: 1px; background: rgba(255,255,255,.22); }
+.cat-hero-stat-num { font-family: 'Space Grotesk'; font-size: 25px; font-weight: 700; color: #fff; line-height: 1; }
+.cat-hero-stat-label { font-size: 12px; color: rgba(255,255,255,.75); margin-top: 5px; font-weight: 500; }
+
 /* ─── COLLEGE DETAIL VIEW ─── */
 .col-hero {
   position: relative; height: 320px; overflow: hidden;
@@ -622,12 +658,12 @@ footer.site-foot .foot-links a:hover { color: #fff; }
 
     <div class="hero-stats">
       <div class="hero-stat">
-        <div class="hero-stat-num">1,800+</div>
+        <div class="hero-stat-num" id="heroStatReviews">0+</div>
         <div class="hero-stat-label">Student Reviews</div>
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat">
-        <div class="hero-stat-num">62</div>
+        <div class="hero-stat-num" id="heroStatInstitutes">0</div>
         <div class="hero-stat-label">Institutes Listed</div>
       </div>
       <div class="hero-stat-divider"></div>
@@ -637,7 +673,7 @@ footer.site-foot .foot-links a:hover { color: #fff; }
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat">
-        <div class="hero-stat-num">4.7★</div>
+        <div class="hero-stat-num" id="heroStatRating">–</div>
         <div class="hero-stat-label">Avg Platform Rating</div>
       </div>
     </div>
@@ -646,22 +682,22 @@ footer.site-foot .foot-links a:hover { color: #fff; }
   <!-- CATEGORY FILTERS -->
   <div class="cat-bar" id="catBar">
     <button class="cat-pill active" data-cat="All" onclick="setCat('All',this)">
-      <span class="pill-icon">🎓</span> All Institutes <span class="pill-count">62</span>
+      <span class="pill-icon">🎓</span> All Institutes <span class="pill-count" id="pillCountAll">0</span>
     </button>
-    <button class="cat-pill" data-cat="IIT" onclick="setCat('IIT',this)">
-      <span class="pill-icon">🔷</span> IITs <span class="pill-count">23</span>
+    <button class="cat-pill" data-cat="IIT" onclick="goToCategory('IIT')" title="Open the IITs page">
+      <span class="pill-icon">🔷</span> IITs <span class="pill-count" id="pillCountIIT">0</span> <span class="pill-go">↗</span>
     </button>
-    <button class="cat-pill" data-cat="NIT" onclick="setCat('NIT',this)">
-      <span class="pill-icon">🟢</span> NITs <span class="pill-count">31</span>
+    <button class="cat-pill" data-cat="NIT" onclick="goToCategory('NIT')" title="Open the NITs page">
+      <span class="pill-icon">🟢</span> NITs <span class="pill-count" id="pillCountNIT">0</span> <span class="pill-go">↗</span>
     </button>
-    <button class="cat-pill" data-cat="IIIT" onclick="setCat('IIIT',this)">
-      <span class="pill-icon">🟠</span> IIITs <span class="pill-count">25</span>
+    <button class="cat-pill" data-cat="IIIT" onclick="goToCategory('IIIT')" title="Open the IIITs page">
+      <span class="pill-icon">🟠</span> IIITs <span class="pill-count" id="pillCountIIIT">0</span> <span class="pill-go">↗</span>
     </button>
-    <button class="cat-pill" data-cat="Central" onclick="setCat('Central',this)">
-      <span class="pill-icon">🏛️</span> Central Univ. <span class="pill-count">15</span>
+    <button class="cat-pill" data-cat="Central" onclick="goToCategory('Central')" title="Open the Central Universities page">
+      <span class="pill-icon">🏛️</span> Central Univ. <span class="pill-count" id="pillCountCentral">0</span> <span class="pill-go">↗</span>
     </button>
-    <button class="cat-pill" data-cat="Private" onclick="setCat('Private',this)">
-      <span class="pill-icon">🏢</span> Private <span class="pill-count">18</span>
+    <button class="cat-pill" data-cat="Private" onclick="goToCategory('Private')" title="Open the Private Institutes page">
+      <span class="pill-icon">🏢</span> Private <span class="pill-count" id="pillCountPrivate">0</span> <span class="pill-go">↗</span>
     </button>
   </div>
 
@@ -805,6 +841,71 @@ footer.site-foot .foot-links a:hover { color: #fff; }
       <!-- Tabs content injected by JS -->
     </main>
   </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 3: CATEGORY LANDING PAGE
+═══════════════════════════════════════ -->
+<div id="viewCategory" class="hidden">
+
+  <div class="cat-hero" id="catHero">
+    <div class="cat-hero-blob cat-hero-blob1"></div>
+    <div class="cat-hero-blob cat-hero-blob2"></div>
+    <div class="cat-hero-inner">
+      <button class="back-btn" onclick="goHome()">← Back to Directory</button>
+      <div class="cat-hero-icon" id="catHeroIcon">🔷</div>
+      <span class="tag" id="catHeroTag" style="background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.3); backdrop-filter:blur(8px); margin-bottom:16px;"></span>
+      <h1 id="catHeroTitle">Institutes</h1>
+      <p class="cat-hero-desc" id="catHeroDesc"></p>
+      <div class="cat-hero-stats" id="catHeroStats"></div>
+    </div>
+  </div>
+
+  <section class="grid-section" style="padding-top:40px; padding-bottom:0;">
+    <div class="hero-search-wrap" style="margin:0 auto 8px; max-width:640px;">
+      <div class="hero-search" style="box-shadow:var(--shadow);">
+        <svg class="search-icon-big" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="catSearchInput" type="text" placeholder="Search within this category…" autocomplete="off" style="padding:18px 20px 18px 56px; font-size:15px;"/>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="catGridTitle">Institutes</h2>
+        <div class="section-subtitle" id="catGridSubtitle"></div>
+      </div>
+      <select id="catSortSelect" onchange="renderCategoryPage()" style="width:auto; padding:8px 14px; font-size:13px; background:var(--card);">
+        <option value="rating">Sort: Top Rated</option>
+        <option value="reviews">Sort: Most Reviewed</option>
+        <option value="nirf">Sort: NIRF Rank</option>
+        <option value="name">Sort: A–Z</option>
+      </select>
+    </div>
+    <div class="colleges-grid" id="categoryGrid"></div>
+    <div id="catNoResults" class="hidden empty-state">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No institutes found</h3>
+      <p>Try a different search term.</p>
+    </div>
+  </section>
+
+  <section class="reviews-strip-section">
+    <div class="reviews-strip-inner">
+      <div class="reviews-strip-head">
+        <h2 id="catReviewsTitle">What students are saying</h2>
+        <p>Unfiltered, honest reviews from real students in this category</p>
+      </div>
+      <div class="reviews-row" id="categoryFeaturedReviews"></div>
+    </div>
+  </section>
+
+  <section class="grid-section" style="padding-top:0;">
+    <div class="section-head"><h2 class="section-title" style="font-size:18px;">Explore Other Categories</h2></div>
+    <div class="cat-bar" id="catOtherPills" style="padding:0;"></div>
+  </section>
+
 </div>
 
 <!-- ═══════════════════════════════════════
@@ -1098,45 +1199,144 @@ let isAdmin = false;
 let currentInstId = null;
 let currentDraftRating = 5;
 let activeCat = 'All';
+let currentCat = null;
 const filters = { dept: 'All', exam: 'All', sort: 'newest' };
 let activeTab = 'reviews';
 
 /* ═══════════════════════════════════════
-   NAVIGATION
+   CATEGORY METADATA (powers the sexy
+   per-category landing pages)
 ═══════════════════════════════════════ */
-function goHome() {
-  currentInstId = null;
-  document.getElementById('viewDiscovery').classList.remove('hidden');
-  document.getElementById('viewCollege').classList.add('hidden');
+const CATS = {
+  IIT: {
+    label: 'IITs', full: 'Indian Institutes of Technology', icon: '🔷',
+    color: '#3D46F2', colorDeep: '#2127A1',
+    desc: 'Autonomous engineering and technology institutes known for elite entrance standards, deep research output, and graduates who go on to lead global tech and business.'
+  },
+  NIT: {
+    label: 'NITs', full: 'National Institutes of Technology', icon: '🟢',
+    color: '#00A36C', colorDeep: '#00734E',
+    desc: 'A network of institutes of national importance offering strong engineering programs, competitive placements, and a friendlier fee structure than most private options.'
+  },
+  IIIT: {
+    label: 'IIITs', full: 'Indian Institutes of Information Technology', icon: '🟠',
+    color: '#E87A00', colorDeep: '#B35F00',
+    desc: 'Specialized institutes built around information technology, computer science, and electronics — with curricula tuned for the software and product industry.'
+  },
+  Central: {
+    label: 'Central Universities', full: 'Central Universities', icon: '🏛️',
+    color: '#6B21A8', colorDeep: '#4C1580',
+    desc: 'Government-funded, multidisciplinary universities offering a broad mix of sciences, humanities, and professional courses across sprawling campuses.'
+  },
+  Private: {
+    label: 'Private Institutes', full: 'Private Universities & Institutes', icon: '🏢',
+    color: '#1565C0', colorDeep: '#0D3E7A',
+    desc: 'Independently run universities and institutes offering flexible admissions, modern infrastructure, and industry-aligned programs.'
+  }
+};
+
+/* ═══════════════════════════════════════
+   NAVIGATION (simple hash router so each
+   category truly behaves like its own page —
+   shareable URL + back/forward support)
+═══════════════════════════════════════ */
+function showView(name) {
+  ['viewDiscovery', 'viewCollege', 'viewCategory'].forEach(v => {
+    document.getElementById(v).classList.toggle('hidden', v !== name);
+  });
   document.getElementById('siteFooter').classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  renderHome();
-  renderFeaturedReviews();
 }
 
-function goToCollege(id) {
-  currentInstId = id;
-  document.getElementById('viewDiscovery').classList.add('hidden');
-  document.getElementById('viewCollege').classList.remove('hidden');
-  document.getElementById('siteFooter').classList.remove('hidden');
-  filters.dept = 'All'; filters.exam = 'All'; filters.sort = 'newest';
-  activeTab = 'reviews';
-  renderCollegePage();
+function navigate(hash) {
+  if (window.location.hash === '#' + hash || (window.location.hash === '' && hash === '')) {
+    applyRoute();
+  } else {
+    window.location.hash = hash;
+  }
+}
+
+function goHome() { currentInstId = null; navigate(''); }
+function goToCollege(id) { navigate('college/' + id); }
+function goToCategory(cat) { navigate('category/' + cat); }
+
+function applyRoute() {
+  const hash = window.location.hash.replace(/^#/, '');
+  const [kind, val] = hash.split('/');
+
+  if (kind === 'category' && CATS[val]) {
+    currentCat = val;
+    showView('viewCategory');
+    const catInput = document.getElementById('catSearchInput');
+    if (catInput) catInput.value = '';
+    renderCategoryPage('');
+  } else if (kind === 'college' && DB.institutions.some(i => i.id === val)) {
+    currentInstId = val;
+    showView('viewCollege');
+    filters.dept = 'All'; filters.exam = 'All'; filters.sort = 'newest';
+    activeTab = 'reviews';
+    renderCollegePage();
+  } else {
+    currentInstId = null;
+    showView('viewDiscovery');
+    renderHome();
+    renderFeaturedReviews();
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+window.addEventListener('hashchange', applyRoute);
 
 /* ═══════════════════════════════════════
    RENDER: HOME
 ═══════════════════════════════════════ */
 function setCat(cat, el) {
   activeCat = cat;
-  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#catBar .cat-pill').forEach(p => p.classList.remove('active'));
   el.classList.add('active');
   renderHome();
 }
 
 function doSearch() {
   renderHome(document.getElementById('mainSearchInput').value);
+}
+
+function collegeCardHTML(inst) {
+  const avg = getAvgRating(inst.id);
+  const count = getRevCount(inst.id);
+  const topDepts = inst.departments.slice(0, 3);
+  return `
+    <div class="c-card" onclick="goToCollege('${inst.id}')">
+      <div class="c-card-image">
+        <img src="${inst.img}" alt="${inst.name}" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80'; this.onerror=null;"/>
+        <div class="c-card-image-overlay"></div>
+        <div class="c-card-image-tag"><span class="tag ${inst.type}">${inst.type}</span></div>
+        <div class="c-card-nirf">🏆 ${inst.nirf}</div>
+      </div>
+      <div class="c-card-body">
+        <div class="c-card-title">${inst.name}</div>
+        <div class="c-card-loc">📍 ${inst.location}</div>
+        <div class="c-card-stats">
+          <div class="c-stat">
+            <div class="c-stat-val star">★ ${avg > 0 ? avg.toFixed(1) : 'New'}</div>
+            <div class="c-stat-label">${count} Reviews</div>
+          </div>
+          <div class="c-stat">
+            <div class="c-stat-val">${inst.avgCTC}</div>
+            <div class="c-stat-label">Avg CTC</div>
+          </div>
+          <div class="c-stat">
+            <div class="c-stat-val">${inst.fees}</div>
+            <div class="c-stat-label">Fees / Sem</div>
+          </div>
+        </div>
+      </div>
+      <div class="c-card-footer">
+        <div class="c-card-dept-chips">
+          ${topDepts.map(d => `<span class="dept-chip">${d}</span>`).join('')}
+        </div>
+        <span class="c-card-arrow">→</span>
+      </div>
+    </div>
+  `;
 }
 
 function renderHome(searchQuery = document.getElementById('mainSearchInput').value || '') {
@@ -1177,47 +1377,103 @@ function renderHome(searchQuery = document.getElementById('mainSearchInput').val
   document.getElementById('gridSubtitle').textContent = `Showing ${insts.length} ${catLabel}${searchQuery ? ` matching "${searchQuery}"` : ''}`;
   document.getElementById('gridTitle').textContent = activeCat === 'All' ? 'Popular Institutes' : `${activeCat} Colleges`;
 
-  grid.innerHTML = insts.map(inst => {
-    const avg = getAvgRating(inst.id);
-    const count = getRevCount(inst.id);
-    const starsHtml = renderStarsMini(avg);
-    const topDepts = inst.departments.slice(0, 3);
+  grid.innerHTML = insts.map(collegeCardHTML).join('');
+}
 
-    return `
-      <div class="c-card" onclick="goToCollege('${inst.id}')">
-        <div class="c-card-image">
-          <img src="${inst.img}" alt="${inst.name}" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80'; this.onerror=null;"/>
-          <div class="c-card-image-overlay"></div>
-          <div class="c-card-image-tag"><span class="tag ${inst.type}">${inst.type}</span></div>
-          <div class="c-card-nirf">🏆 ${inst.nirf}</div>
-        </div>
-        <div class="c-card-body">
-          <div class="c-card-title">${inst.name}</div>
-          <div class="c-card-loc">📍 ${inst.location}</div>
-          <div class="c-card-stats">
-            <div class="c-stat">
-              <div class="c-stat-val star">★ ${avg > 0 ? avg.toFixed(1) : 'New'}</div>
-              <div class="c-stat-label">${count} Reviews</div>
-            </div>
-            <div class="c-stat">
-              <div class="c-stat-val">${inst.avgCTC}</div>
-              <div class="c-stat-label">Avg CTC</div>
-            </div>
-            <div class="c-stat">
-              <div class="c-stat-val">${inst.fees}</div>
-              <div class="c-stat-label">Fees / Sem</div>
-            </div>
-          </div>
-        </div>
-        <div class="c-card-footer">
-          <div class="c-card-dept-chips">
-            ${topDepts.map(d => `<span class="dept-chip">${d}</span>`).join('')}
-          </div>
-          <span class="c-card-arrow">→</span>
-        </div>
-      </div>
-    `;
-  }).join('');
+/* ═══════════════════════════════════════
+   RENDER: CATEGORY LANDING PAGE
+   (the "sexy" per-category page that opens
+   when someone clicks IITs / NITs / etc.)
+═══════════════════════════════════════ */
+function renderCategoryPage(searchQuery) {
+  const meta = CATS[currentCat];
+  if (!meta) { goHome(); return; }
+  if (typeof searchQuery !== 'string') {
+    searchQuery = document.getElementById('catSearchInput')?.value || '';
+  }
+
+  const allInCat = DB.institutions.filter(i => i.type === currentCat);
+  let insts = allInCat;
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase();
+    insts = insts.filter(i =>
+      i.name.toLowerCase().includes(q) ||
+      i.location.toLowerCase().includes(q) ||
+      i.departments.some(d => d.toLowerCase().includes(q))
+    );
+  }
+  const sortBy = document.getElementById('catSortSelect')?.value || 'rating';
+  insts = [...insts].sort((a, b) => {
+    if (sortBy === 'rating') return getAvgRating(b.id) - getAvgRating(a.id);
+    if (sortBy === 'reviews') return getRevCount(b.id) - getRevCount(a.id);
+    if (sortBy === 'nirf') return (a.nirfNum || 999) - (b.nirfNum || 999);
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    return 0;
+  });
+
+  // Hero
+  const heroEl = document.getElementById('catHero');
+  heroEl.style.setProperty('--cat-color', meta.color);
+  heroEl.style.setProperty('--cat-color-deep', meta.colorDeep);
+  document.getElementById('catHeroIcon').textContent = meta.icon;
+  document.getElementById('catHeroTag').textContent = `${allInCat.length} ${allInCat.length === 1 ? 'Institute' : 'Institutes'} Listed`;
+  document.getElementById('catHeroTitle').textContent = meta.full;
+  document.getElementById('catHeroDesc').textContent = meta.desc;
+
+  const totalReviews = allInCat.reduce((sum, i) => sum + getRevCount(i.id), 0);
+  const ratedInsts = allInCat.filter(i => getRevCount(i.id) > 0);
+  const avgRatingLabel = ratedInsts.length
+    ? (ratedInsts.reduce((s, i) => s + getAvgRating(i.id), 0) / ratedInsts.length).toFixed(1) + '★'
+    : '—';
+  const bestNirf = allInCat.filter(i => i.nirfNum).sort((a, b) => a.nirfNum - b.nirfNum)[0];
+  document.getElementById('catHeroStats').innerHTML = `
+    <div class="cat-hero-stat"><div class="cat-hero-stat-num">${allInCat.length}</div><div class="cat-hero-stat-label">Institutes</div></div>
+    <div class="cat-hero-stat"><div class="cat-hero-stat-num">${totalReviews}</div><div class="cat-hero-stat-label">Student Reviews</div></div>
+    <div class="cat-hero-stat"><div class="cat-hero-stat-num">${avgRatingLabel}</div><div class="cat-hero-stat-label">Avg Rating</div></div>
+    <div class="cat-hero-stat"><div class="cat-hero-stat-num">${bestNirf ? '#' + bestNirf.nirfNum : '—'}</div><div class="cat-hero-stat-label">Best NIRF Rank</div></div>
+  `;
+
+  // Grid
+  const grid = document.getElementById('categoryGrid');
+  const noRes = document.getElementById('catNoResults');
+  document.getElementById('catGridTitle').textContent = meta.label;
+  document.getElementById('catGridSubtitle').textContent =
+    `Showing ${insts.length} of ${allInCat.length} ${meta.label}${searchQuery ? ` matching "${searchQuery}"` : ''}`;
+
+  if (!insts.length) {
+    grid.innerHTML = '';
+    noRes.classList.remove('hidden');
+  } else {
+    noRes.classList.add('hidden');
+    grid.innerHTML = insts.map(collegeCardHTML).join('');
+  }
+
+  // Reviews strip
+  document.getElementById('catReviewsTitle').textContent = `What students say about ${meta.label}`;
+  const catRevs = DB.reviews
+    .filter(r => allInCat.some(i => i.id === r.instId))
+    .sort((a, b) => b.helpful - a.helpful)
+    .slice(0, 3);
+  const stripEl = document.getElementById('categoryFeaturedReviews');
+  if (!catRevs.length) {
+    stripEl.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1;">
+        <div class="empty-state-icon">📝</div>
+        <h3>No reviews yet</h3>
+        <p>Be the first to review a ${meta.label.replace(/s$/, '')} institute.</p>
+      </div>`;
+  } else {
+    stripEl.innerHTML = catRevs.map(homeReviewCardHTML).join('');
+  }
+
+  // Explore other categories
+  document.getElementById('catOtherPills').innerHTML = Object.keys(CATS)
+    .filter(c => c !== currentCat)
+    .map(c => {
+      const m = CATS[c];
+      const cnt = DB.institutions.filter(i => i.type === c).length;
+      return `<button class="cat-pill" onclick="goToCategory('${c}')"><span class="pill-icon">${m.icon}</span> ${m.label} <span class="pill-count">${cnt}</span> <span class="pill-go">↗</span></button>`;
+    }).join('');
 }
 
 function getAvgRating(instId) {
@@ -1233,37 +1489,63 @@ function renderStarsMini(avg) {
 /* ═══════════════════════════════════════
    RENDER: FEATURED REVIEWS (HOME)
 ═══════════════════════════════════════ */
-function renderFeaturedReviews() {
-  const featured = DB.reviews.sort((a,b) => b.helpful - a.helpful).slice(0, 3);
-  const avatarColors = ['#3D46F2','#00A36C','#E87A00','#E03E3E','#6B21A8','#1565C0'];
-  document.getElementById('featuredReviews').innerHTML = featured.map(r => {
-    const inst = DB.institutions.find(i => i.id === r.instId);
-    const colorIdx = r.id % avatarColors.length;
-    const initials = r.author.split(' ').map(n=>n[0]).join('');
-    return `
-      <div class="home-review-card">
-        <div class="home-rev-header">
-          <div>
-            <div class="home-rev-college">${inst.name}</div>
-            <div class="home-rev-branch">${r.branch}</div>
-          </div>
-          <div class="home-rev-stars">${Array.from({length:5},(_,i)=>`<span class="${i<r.rating?'star-icon':'star-icon empty'}">★</span>`).join('')}</div>
+const AVATAR_COLORS = ['#3D46F2','#00A36C','#E87A00','#E03E3E','#6B21A8','#1565C0'];
+function homeReviewCardHTML(r) {
+  const inst = DB.institutions.find(i => i.id === r.instId);
+  const colorIdx = r.id % AVATAR_COLORS.length;
+  const initials = r.author.split(' ').map(n=>n[0]).join('');
+  return `
+    <div class="home-review-card">
+      <div class="home-rev-header">
+        <div>
+          <div class="home-rev-college">${inst.name}</div>
+          <div class="home-rev-branch">${r.branch}</div>
         </div>
-        <div class="pc-mini">
-          <div class="pc-mini-item pro"><span class="pc-mini-label">✓ Pros</span>${r.pros.substring(0,90)}${r.pros.length>90?'…':''}</div>
-          <div class="pc-mini-item con"><span class="pc-mini-label">✗ Cons</span>${r.cons.substring(0,90)}${r.cons.length>90?'…':''}</div>
-        </div>
-        <div class="home-rev-quote">${r.body.substring(0, 140)}…</div>
-        <div class="home-rev-author">
-          <div class="rev-avatar" style="background:${avatarColors[colorIdx]}">${initials}</div>
-          <div>
-            <div class="rev-author-name">${r.author}</div>
-            <div class="rev-author-meta">${r.branch} · Batch ${r.batch} · ${r.exam}</div>
-          </div>
+        <div class="home-rev-stars">${Array.from({length:5},(_,i)=>`<span class="${i<r.rating?'star-icon':'star-icon empty'}">★</span>`).join('')}</div>
+      </div>
+      <div class="pc-mini">
+        <div class="pc-mini-item pro"><span class="pc-mini-label">✓ Pros</span>${r.pros.substring(0,90)}${r.pros.length>90?'…':''}</div>
+        <div class="pc-mini-item con"><span class="pc-mini-label">✗ Cons</span>${r.cons.substring(0,90)}${r.cons.length>90?'…':''}</div>
+      </div>
+      <div class="home-rev-quote">${r.body.substring(0, 140)}…</div>
+      <div class="home-rev-author">
+        <div class="rev-avatar" style="background:${AVATAR_COLORS[colorIdx]}">${initials}</div>
+        <div>
+          <div class="rev-author-name">${r.author}</div>
+          <div class="rev-author-meta">${r.branch} · Batch ${r.batch} · ${r.exam}</div>
         </div>
       </div>
-    `;
-  }).join('');
+    </div>
+  `;
+}
+
+function renderFeaturedReviews() {
+  const featured = DB.reviews.sort((a,b) => b.helpful - a.helpful).slice(0, 3);
+  document.getElementById('featuredReviews').innerHTML = featured.map(homeReviewCardHTML).join('');
+}
+
+/* ═══════════════════════════════════════
+   REAL-DATA COUNTS
+   (keeps hero stats & pill counts honest
+   instead of hardcoded placeholder numbers)
+═══════════════════════════════════════ */
+function initCounts() {
+  const total = DB.institutions.length;
+  const byType = t => DB.institutions.filter(i => i.type === t).length;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+  set('pillCountAll', total);
+  set('pillCountIIT', byType('IIT'));
+  set('pillCountNIT', byType('NIT'));
+  set('pillCountIIIT', byType('IIIT'));
+  set('pillCountCentral', byType('Central'));
+  set('pillCountPrivate', byType('Private'));
+
+  set('heroStatInstitutes', total);
+  set('heroStatReviews', DB.reviews.length + '+');
+  const rated = DB.institutions.filter(i => getRevCount(i.id) > 0);
+  const avg = rated.length ? rated.reduce((s, i) => s + getAvgRating(i.id), 0) / rated.length : 0;
+  set('heroStatRating', (avg > 0 ? avg.toFixed(1) : '—') + (avg > 0 ? '★' : ''));
 }
 
 /* ═══════════════════════════════════════
@@ -1587,10 +1869,15 @@ function toast(msg) {
 
 // Search bindings
 document.getElementById('mainSearchInput').addEventListener('input', e => renderHome(e.target.value));
+document.getElementById('catSearchInput').addEventListener('input', e => renderCategoryPage(e.target.value));
 document.getElementById('headerSearchInput').addEventListener('input', e => {
-  if (document.getElementById('viewDiscovery').classList.contains('hidden')) return;
-  document.getElementById('mainSearchInput').value = e.target.value;
-  renderHome(e.target.value);
+  if (!document.getElementById('viewDiscovery').classList.contains('hidden')) {
+    document.getElementById('mainSearchInput').value = e.target.value;
+    renderHome(e.target.value);
+  } else if (!document.getElementById('viewCategory').classList.contains('hidden')) {
+    document.getElementById('catSearchInput').value = e.target.value;
+    renderCategoryPage(e.target.value);
+  }
 });
 document.getElementById('mainSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
 
@@ -1602,7 +1889,8 @@ window.addEventListener('scroll', () => {
 
 // Initial render
 renderAuth();
-goHome();
+initCounts();
+applyRoute();
 </script>
 </body>
 </html>
