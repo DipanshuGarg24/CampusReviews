@@ -488,6 +488,57 @@ select:focus { outline: none; border-color: var(--indigo); background: #fff; }
 .facility-icon { font-size: 20px; }
 
 /* ─── EMPTY / LOADING ─── */
+/* ─── DATA TABLES (Cutoffs & Placements) ─── */
+.data-page-wrap { display: flex; flex-direction: column; gap: 0; }
+.filter-bar-box { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 22px 24px; margin-bottom: 22px; box-shadow: var(--shadow-sm); }
+.filter-bar-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); margin-bottom: 16px; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.filter-item label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.stat-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
+.stat-box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin-bottom: 8px; }
+.stat-box-val { font-family: 'Space Grotesk'; font-size: 26px; font-weight: 700; line-height: 1; }
+.stat-box-sub { font-size: 12px; color: var(--ink-faint); margin-top: 3px; }
+.data-table-card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); margin-bottom: 22px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.dtc-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); }
+.dtc-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+.dtc-badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 50px; background: var(--indigo-tint); color: var(--indigo-deep); }
+.table-scroll { overflow-x: auto; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.dt th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); border-bottom: 2px solid var(--line); background: var(--paper); white-space: nowrap; }
+table.dt td { padding: 13px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+table.dt tr:last-child td { border-bottom: none; }
+table.dt tr:hover td { background: rgba(61,70,242,.025); }
+.cat-pill { display: inline-flex; padding: 3px 9px; border-radius: 50px; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+.cat-General { background: var(--indigo-tint); color: var(--indigo-deep); }
+.cat-OBC { background: var(--saffron-soft); color: #B35F00; }
+.cat-SC { background: var(--green-soft); color: #007A50; }
+.cat-ST { background: #EDE9FE; color: #5B21B6; }
+.cat-EWS { background: #E2E4EC; color: var(--ink-soft); }
+.rank-val { font-family: 'Space Grotesk'; font-weight: 700; color: var(--ink); }
+.rank-open { color: var(--indigo); font-weight: 600; font-family: 'Space Grotesk'; }
+.trend-icon { font-size: 12px; margin-left: 4px; }
+.trend-up { color: var(--red); }
+.trend-down { color: var(--green); }
+.pct-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.pct-track { flex: 1; height: 7px; background: var(--line-soft); border-radius: 50px; overflow: hidden; min-width: 55px; }
+.pct-fill { height: 100%; border-radius: 50px; }
+.pct-fill.high { background: var(--green); }
+.pct-fill.mid { background: var(--indigo); }
+.pct-fill.low { background: var(--saffron); }
+.pct-label { font-family: 'Space Grotesk'; font-weight: 700; font-size: 14px; min-width: 42px; }
+.pct-label.high { color: var(--green); }
+.pct-label.mid { color: var(--indigo); }
+.pct-label.low { color: var(--saffron); }
+.ctc-high { font-family: 'Space Grotesk'; font-weight: 700; color: var(--saffron); }
+.ctc-avg { font-family: 'Space Grotesk'; font-weight: 600; color: var(--ink); }
+.no-data { text-align: center; padding: 60px 24px; color: var(--ink-faint); background: var(--paper); border-radius: 12px; border: 1.5px dashed var(--line); margin-top: 4px; }
+.no-data .icon { font-size: 40px; margin-bottom: 10px; }
+
+
+
+
+
 .empty-state { text-align: center; padding: 60px 20px; color: var(--ink-faint); background: var(--card); border: 1.5px dashed var(--line); border-radius: var(--r); }
 .empty-state-icon { font-size: 40px; margin-bottom: 12px; }
 .empty-state h3 { font-size: 18px; color: var(--ink-soft); margin-bottom: 8px; }
@@ -516,7 +567,14 @@ select:focus { outline: none; border-color: var(--indigo); background: #fff; }
 .modal-section { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line-soft); }
 .modal-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 .m-kicker { font-size: 12px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-.m-kicker::before { content: ''; display: block; width: 20px; height: 2px; background: var(--indigo); border-radius: 2px; }
+
+.m-kicker-num { width: 20px; height: 20px; border-radius: 50%; background: var(--indigo); color: #fff; font-size: 11px; display: grid; place-items: center; flex: none; }
+.course-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.course-btn { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-soft); background: var(--paper); cursor: pointer; transition: all .15s; letter-spacing: .02em; }
+.course-btn:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-tint); }
+.course-btn.selected { border-color: var(--indigo); color: #fff; background: var(--indigo); box-shadow: 0 3px 10px rgba(61,70,242,.25); }
+
+
 .field { margin-bottom: 14px; }
 .field:last-child { margin-bottom: 0; }
 .field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 7px; }
@@ -949,66 +1007,114 @@ footer.site-foot .foot-links a:hover { color: #fff; }
   </div>
 </div>
 
-<!-- Write Review Modal -->
+<<!-- Write Review Modal -->
 <div class="scrim" id="reviewScrim">
   <div class="modal wide">
     <button class="x-btn" data-close>✕</button>
     <div class="modal-head">
-      <h2>Write Your Review</h2>
-      <p>Help future students make the right choice</p>
+      <h2>Write Your Campus Review</h2>
+      <p>Help thousands of students make the right decision.</p>
     </div>
     <div class="modal-body">
-      <!-- Section 1 -->
+
+      <!-- SEC 1: PERSONAL -->
       <div class="modal-section">
-        <div class="m-kicker">Personal Info</div>
+        <div class="m-kicker"><span class="m-kicker-num">1</span> Personal Info — Kept Private</div>
         <div class="row3">
-          <div class="field"><label>Full Name</label><input id="rvName" placeholder="Rahul Sharma"/></div>
-          <div class="field"><label>Email</label><input id="rvEmail" type="email" placeholder="rahul@example.com"/></div>
-          <div class="field"><label>Batch Year</label><input id="rvBatch" type="number" placeholder="2024"/></div>
+          <div class="field"><label>Full Name</label><input id="rvName" placeholder="e.g. Rahul Sharma"/></div>
+          <div class="field"><label>Email</label><input id="rvEmail" type="email" placeholder="rahul@college.ac.in"/></div>
+          <div class="field"><label>Contact No.</label><input id="rvContact" placeholder="+91 98765 43210"/></div>
         </div>
-        <div class="privacy-note">🔒 Email is kept private and never shown publicly.</div>
+        <div class="privacy-note">🔒 Email and contact are never shown publicly. Used only for verification.</div>
       </div>
-      <!-- Section 2 -->
+
+      <!-- SEC 2: ACADEMIC PROFILE -->
       <div class="modal-section">
-        <div class="m-kicker">Academic Profile</div>
-        <div class="row2">
-          <div class="field"><label>Institute</label><input id="rvInstName" disabled/></div>
-          <div class="field"><label>Department / Branch</label><input id="rvBranch" placeholder="e.g. Computer Science"/></div>
+        <div class="m-kicker"><span class="m-kicker-num">2</span> Academic Profile</div>
+
+        <div class="field">
+          <label>Course / Programme</label>
+          <div class="course-picker" id="coursePicker">
+            <button class="course-btn selected" data-val="B.Tech">B.TECH</button>
+            <button class="course-btn" data-val="B.E.">B.E.</button>
+            <button class="course-btn" data-val="M.Tech">M.TECH</button>
+            <button class="course-btn" data-val="M.S. Research">M.S. (RESEARCH)</button>
+            <button class="course-btn" data-val="MBA">MBA</button>
+            <button class="course-btn" data-val="Ph.D.">PH.D.</button>
+            <button class="course-btn" data-val="Dual Degree">DUAL DEGREE</button>
+            <button class="course-btn" data-val="Integrated M.Tech">INT. M.TECH</button>
+            <button class="course-btn" data-val="M.Sc.">M.SC.</button>
+            <button class="course-btn" data-val="B.Arch.">B.ARCH.</button>
+          </div>
         </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>Institute</label>
+            <input id="rvInstName" disabled/>
+          </div>
+          <div class="field">
+            <label>Branch / Department</label>
+            <select id="rvBranch"></select>
+          </div>
+        </div>
+
         <div class="row3">
+          <div class="field">
+            <label>Passed Out Year</label>
+            <select id="rvPassoutYear">
+              <option value="">Select Year</option>
+              <option value="Currently Enrolled">Currently Enrolled</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+              <option value="2019">2019</option>
+              <option value="2018">2018</option>
+              <option value="2017">2017</option>
+              <option value="2016">2016</option>
+            </select>
+          </div>
           <div class="field">
             <label>Admitting Exam</label>
             <select id="rvExam">
               <option value="JEE Advanced">JEE Advanced</option>
               <option value="JEE Main">JEE Main</option>
               <option value="GATE">GATE</option>
+              <option value="BITSAT">BITSAT</option>
               <option value="State CET">State CET</option>
+              <option value="CUET">CUET</option>
+              <option value="UGEE">UGEE (IIIT-H)</option>
               <option value="Other">Other</option>
             </select>
           </div>
-          <div class="field"><label>AIR Rank</label><input id="rvRank" type="number" placeholder="e.g. 1450"/></div>
-          <div class="field"><label>Score / %ile</label><input id="rvScore" placeholder="e.g. 245/360"/></div>
+          <div class="field"><label>Rank / AIR</label><input id="rvRank" type="number" placeholder="e.g. 1450"/></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Exam Score</label><input id="rvScore" placeholder="e.g. 245/360 or 99.9 %ile"/></div>
+          <div class="field"><label>CGPA (optional)</label><input id="rvCGPA" placeholder="e.g. 8.4 / 10"/></div>
         </div>
       </div>
-      <!-- Section 3 -->
+
+      <!-- SEC 3: REVIEW -->
       <div class="modal-section">
-        <div class="m-kicker">Your Experience</div>
+        <div class="m-kicker"><span class="m-kicker-num">3</span> Your Experience</div>
         <div class="field">
           <label>Overall Rating</label>
           <div class="rate-stars" id="rvRatingStars">
-            <button type="button" data-v="1">★</button>
-            <button type="button" data-v="2">★</button>
-            <button type="button" data-v="3">★</button>
-            <button type="button" data-v="4">★</button>
-            <button type="button" data-v="5">★</button>
+            <button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button>
           </div>
         </div>
         <div class="row2">
-          <div class="field"><label>✅ Pros (What worked?)</label><textarea id="rvPros" placeholder="Great labs, friendly seniors, amazing fest culture…"></textarea></div>
-          <div class="field"><label>❌ Cons (What needs fixing?)</label><textarea id="rvCons" placeholder="Strict attendance, mediocre mess food…"></textarea></div>
+          <div class="field"><label>✅ Pros — What worked?</label><textarea id="rvPros" placeholder="Great labs, amazing peer group, strong alumni network, excellent fest culture..."></textarea></div>
+          <div class="field"><label>❌ Cons — What needs fixing?</label><textarea id="rvCons" placeholder="Strict attendance, mediocre mess food, limited core branch placements..."></textarea></div>
         </div>
-        <div class="field"><label>Overall Experience</label><textarea id="rvBody" placeholder="Summarize your time here. How did it change you? Would you recommend it?" style="min-height:120px"></textarea></div>
+        <div class="field"><label>Overall Experience</label><textarea id="rvBody" placeholder="Summarize your time here. What changed you? Would you choose this college again?" style="min-height:110px"></textarea></div>
       </div>
+
       <div class="modal-foot">
         <button class="btn btn-ghost" data-close>Cancel</button>
         <button class="btn btn-primary" id="rvSubmit">Publish Review →</button>
@@ -1189,7 +1295,44 @@ const DB = {
     { id:7, instId:'iiith', rating:5, exam:'JEE Main', rank:'8900', score:'97.1 %ile', pros:'₹1 Cr+ placement packages for CS. Research culture is IIT-level. The BS+MS dual degree actually makes you an expert. Faculty are world-class and very accessible.', cons:'Campus is tiny and Hyderabad is not walkable. Fees are high (₹2.5L/sem) compared to NITs. Social life can feel limited if you\'re not into tech.', body:'IIIT-H is the best kept secret in Indian engineering education. My AIR was 8900 — I would have got a good NIT — but I chose IIIT-H for CS and it was the best decision of my life. The ₹28 LPA average and ₹1 Cr+ packages speak for themselves. Every professor here has published in top conferences.', branch:'Computer Science & Engg.', batch:2024, date:'2026-03-08', author:'Shreya P.', helpful:312 },
     { id:8, instId:'bits', rating:4, exam:'BITSAT', rank:null, score:'401/450', pros:'Practice School is absolutely unmatched — I spent a semester at Goldman Sachs Bangalore on a real project. Alumni community is the most connected in India. Campus culture is incredibly free.', cons:'Pilani is in the middle of Rajasthan — very isolated. Fees are steep. Summers are scorching at 48°C and the internet connection has historically been unreliable.', body:'BITS Pilani is what you make of it. The freedom here is unparalleled — no attendance, choose your own course load. Practice School transformed my career path completely. If you have a 395+ in BITSAT and get CS, take the seat. If you are not self-motivated though, the lack of structure can hurt you.', branch:'Computer Science', batch:2024, date:'2025-08-30', author:'Vikram N.', helpful:189 },
     { id:9, instId:'du', rating:4, exam:'CUET', rank:null, score:'98.5 percentile', pros:'North Campus lifestyle is unmatched in India. St. Stephen\'s college environment is intellectually electric. Alumni who go on to civil services, journalism, and politics are incredible mentors.', cons:'Infrastructure in non-premier colleges is poor. Placement cell is inconsistent. Heavy reliance on individual college rather than DU as a whole for quality.', body:'Delhi University is not for everyone but for those who love the humanities, social sciences, and public life, there is no better place in India. The debates in the Ramjas lawns, the North Campus coffee shops, the plays at Kamani Auditorium — DU shapes character in a way no IIT can. Placements are weak but opportunities if you seek them out are enormous.', branch:'Economics', batch:2024, date:'2026-02-20', author:'Tara M.', helpful:145 }
-  ]
+  ],
+  cutoffs: {
+    iitb: [
+      {year:'2024',branch:'Computer Science & Engg.',     category:'General', exam:'JEE Advanced', openRank:1,   closeRank:68,   prevClose:73},
+      {year:'2024',branch:'Computer Science & Engg.',     category:'OBC',     exam:'JEE Advanced', openRank:1,   closeRank:22,   prevClose:24},
+      {year:'2024',branch:'Electrical Engineering',       category:'General', exam:'JEE Advanced', openRank:69,  closeRank:481,  prevClose:510},
+      {year:'2024',branch:'Mechanical Engineering',       category:'General', exam:'JEE Advanced', openRank:900, closeRank:1200, prevClose:1280},
+      {year:'2024',branch:'Aerospace Engineering',        category:'General', exam:'JEE Advanced', openRank:1200,closeRank:1600, prevClose:1680},
+      {year:'2023',branch:'Computer Science & Engg.',     category:'General', exam:'JEE Advanced', openRank:1,   closeRank:73,   prevClose:80},
+      {year:'2023',branch:'Electrical Engineering',       category:'General', exam:'JEE Advanced', openRank:74,  closeRank:510,  prevClose:540}
+    ],
+    nitt: [
+      {year:'2024',branch:'Computer Science',             category:'General', exam:'JEE Main', percentile:'99.80', openPct:'99.62', prevPct:'99.76'},
+      {year:'2024',branch:'Electronics & Comm.',          category:'General', exam:'JEE Main', percentile:'99.52', openPct:'99.38', prevPct:'99.48'}
+    ],
+    iitd: [
+      {year:'2024',branch:'Computer Science',             category:'General', exam:'JEE Advanced', openRank:1,   closeRank:54,   prevClose:68},
+      {year:'2024',branch:'Mathematics & Computing',      category:'General', exam:'JEE Advanced', openRank:120, closeRank:290,  prevClose:310}
+    ],
+    iitm: [
+      {year:'2024',branch:'Computer Science',             category:'General', exam:'JEE Advanced', openRank:1,   closeRank:52,   prevClose:55}
+    ]
+  },
+  placements: {
+    iitb: [
+      {year:'2024',branch:'Computer Science & Engg.',  course:'B.Tech', eligible:120,placed:114,highCTC:'₹1.50 Cr',avgCTC:'₹34.2 LPA',medCTC:'₹28 LPA',intlOffers:8,ppoOffers:22,topRecruiters:['Google','Microsoft','Goldman Sachs','Uber']},
+      {year:'2024',branch:'Electrical Engineering',    course:'B.Tech', eligible:110,placed:97, highCTC:'₹80 LPA', avgCTC:'₹22.5 LPA',medCTC:'₹18 LPA',intlOffers:3,ppoOffers:14,topRecruiters:['Qualcomm','Texas Instruments','Samsung R&D']},
+      {year:'2024',branch:'Mechanical Engineering',    course:'B.Tech', eligible:100,placed:72, highCTC:'₹45 LPA', avgCTC:'₹14.2 LPA',medCTC:'₹12 LPA',intlOffers:1,ppoOffers:8, topRecruiters:['L&T','Tata Motors','Cummins']},
+      {year:'2023',branch:'Computer Science & Engg.',  course:'B.Tech', eligible:118,placed:111,highCTC:'₹1.20 Cr',avgCTC:'₹31.5 LPA',medCTC:'₹26 LPA',intlOffers:7,ppoOffers:20,topRecruiters:['Google','Uber','Adobe','Amazon']}
+    ],
+    nitt: [
+      {year:'2024',branch:'Computer Science',          course:'B.Tech', eligible:120,placed:116,highCTC:'₹52 LPA', avgCTC:'₹16.4 LPA',medCTC:'₹12.5 LPA',intlOffers:2,ppoOffers:18,topRecruiters:['Microsoft','Amazon','Oracle']},
+      {year:'2024',branch:'Electronics & Comm.',       course:'B.Tech', eligible:110,placed:93, highCTC:'₹38 LPA', avgCTC:'₹11.2 LPA',medCTC:'₹9.0 LPA', intlOffers:1,ppoOffers:8, topRecruiters:['Texas Instruments','Qualcomm','Samsung']}
+    ],
+    iitd: [
+      {year:'2024',branch:'Computer Science',          course:'B.Tech', eligible:90, placed:85, highCTC:'₹2.05 Cr',avgCTC:'₹38.5 LPA',medCTC:'₹30 LPA',intlOffers:10,ppoOffers:20,topRecruiters:['Google','Uber','Microsoft','Goldman Sachs']}
+    ]
+  }
 };
 
 /* ═══════════════════════════════════════
@@ -1202,6 +1345,10 @@ let activeCat = 'All';
 let currentCat = null;
 const filters = { dept: 'All', exam: 'All', sort: 'newest' };
 let activeTab = 'reviews';
+
+const cutoffFilters = { year:'All', branch:'All', category:'All' };
+const placeFilters  = { year:'All', branch:'All', course:'All' };
+
 
 /* ═══════════════════════════════════════
    CATEGORY METADATA (powers the sexy
@@ -1728,39 +1875,108 @@ function getFacilityIcon(f) {
 ═══════════════════════════════════════ */
 function renderPlacements() {
   const inst = DB.institutions.find(i => i.id === currentInstId);
-  const p = inst.placements;
+  const allData = (DB.placements[currentInstId] || []);
+  const years    = ['All', ...[...new Set(allData.map(d=>d.year))].sort((a,b)=>b-a)];
+  const branches = ['All', ...inst.departments.filter(d => allData.some(r=>r.branch===d))];
+  const courses  = ['All', ...[...new Set(allData.map(d=>d.course))]];
+
   document.getElementById('colMainContent').innerHTML = `
-    <div class="overview-section">
-      <h3>Placement Statistics 2024</h3>
-      <div class="placement-grid">
-        <div class="placement-card">
-          <div class="placement-card-num" style="color:var(--green)">${p.highest}</div>
-          <div class="placement-card-label">Highest Package</div>
-        </div>
-        <div class="placement-card">
-          <div class="placement-card-num" style="color:var(--indigo)">${p.avg}</div>
-          <div class="placement-card-label">Average Package</div>
-        </div>
-        <div class="placement-card">
-          <div class="placement-card-num">${p.placed}</div>
-          <div class="placement-card-label">Students Placed</div>
-        </div>
-        <div class="placement-card">
-          <div class="placement-card-num">${p.companies.length}+</div>
-          <div class="placement-card-label">Top Recruiters</div>
+    <div class="data-page-wrap">
+      <div class="filter-bar-box">
+        <div class="filter-bar-title">🔽 Filter Placements</div>
+        <div class="filter-grid">
+          <div class="filter-item">
+            <label>Academic Year</label>
+            <select id="pfYear" onchange="placeFilters.year=this.value;updatePlacementTable()">
+              ${years.map(y=>`<option value="${y}">${y==='All'?'All Years':y}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Branch / Department</label>
+            <select id="pfBranch" onchange="placeFilters.branch=this.value;updatePlacementTable()">
+              ${branches.map(b=>`<option value="${b}">${b==='All'?'All Branches':b}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Course Type</label>
+            <select id="pfCourse" onchange="placeFilters.course=this.value;updatePlacementTable()">
+              ${courses.map(c=>`<option value="${c}">${c==='All'?'All Courses':c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-item" style="display:flex;align-items:flex-end">
+            <button onclick="Object.assign(placeFilters,{year:'All',branch:'All',course:'All'}); document.getElementById('pfYear').value='All'; document.getElementById('pfBranch').value='All'; document.getElementById('pfCourse').value='All'; updatePlacementTable()" style="padding:10px 18px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--paper);cursor:pointer;width:100%;transition:all .15s" onmouseover="this.style.borderColor='var(--indigo)';this.style.color='var(--indigo)';this.style.background='var(--indigo-tint)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--ink-soft)';this.style.background='var(--paper)'">↺ Reset Filters</button>
+          </div>
         </div>
       </div>
+      <div id="placementTableArea"></div>
+    </div>`;
+  updatePlacementTable();
+}
+
+function updatePlacementTable() {
+  let rows = (DB.placements[currentInstId] || []);
+  if (placeFilters.year   !== 'All') rows = rows.filter(r => r.year   === placeFilters.year);
+  if (placeFilters.branch !== 'All') rows = rows.filter(r => r.branch === placeFilters.branch);
+  if (placeFilters.course !== 'All') rows = rows.filter(r => r.course === placeFilters.course);
+
+  const area = document.getElementById('placementTableArea');
+  if (!rows.length) {
+    area.innerHTML = `<div class="no-data"><div class="icon">📊</div><p>No placement data for selected filters.</p></div>`;
+    return;
+  }
+
+  const totalEl = rows.reduce((s,r)=>s+r.eligible,0);
+  const totalPl = rows.reduce((s,r)=>s+r.placed,0);
+  const ovPct   = totalEl ? Math.round((totalPl/totalEl)*100) : 0;
+  const intl    = rows.reduce((s,r)=>s+(r.intlOffers||0),0);
+  const ppos    = rows.reduce((s,r)=>s+(r.ppoOffers||0),0);
+  const highCTCRow = rows.slice().sort((a,b)=>{ const parse = s => parseFloat((s||'0').replace(/[₹\s,]/g,'').replace('Cr','00').replace('LPA','')); return parse(b.highCTC)-parse(a.highCTC); })[0];
+  const pClass = pct => pct>=90?'high':pct>=75?'mid':'low';
+  
+  const byYear = {};
+  rows.forEach(r => (byYear[r.year] = byYear[r.year]||[]).push(r));
+
+  area.innerHTML = `
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-box-label">Overall Placement</div><div class="stat-box-val" style="color:${ovPct>=90?'var(--green)':ovPct>=75?'var(--indigo)':'var(--saffron)'}">${ovPct}%</div><div class="stat-box-sub">${totalPl} of ${totalEl} students</div></div>
+      <div class="stat-box"><div class="stat-box-label">Highest CTC (Selected)</div><div class="stat-box-val" style="color:var(--saffron)">${highCTCRow?.highCTC||'—'}</div><div class="stat-box-sub">${highCTCRow?.branch||''}</div></div>
+      <div class="stat-box"><div class="stat-box-label">International Offers</div><div class="stat-box-val" style="color:var(--indigo)">${intl}</div><div class="stat-box-sub">across selected rows</div></div>
+      <div class="stat-box"><div class="stat-box-label">PPO Conversions</div><div class="stat-box-val" style="color:var(--green)">${ppos}</div><div class="stat-box-sub">pre-placement offers</div></div>
     </div>
-    <div class="overview-section">
-      <h3>Top Recruiters</h3>
-      <div class="recruiter-chips">
-        ${p.companies.map(c => `<span class="recruiter-chip">${c}</span>`).join('')}
-      </div>
-    </div>
-    <div class="overview-section" style="background:var(--saffron-soft); border:1.5px solid #FAD9A0; border-radius:var(--r); padding:20px; margin-bottom:0">
-      <p style="font-size:14px; color:var(--ink-soft);">⚠️ Placement data is self-reported by students and approximate. Always verify with the official institute placement report before making decisions.</p>
-    </div>
-  `;
+    ${Object.keys(byYear).sort((a,b)=>b-a).map(yr => {
+      const yrRows = byYear[yr];
+      const yrPl = yrRows.reduce((s,r)=>s+r.placed,0);
+      const yrEl = yrRows.reduce((s,r)=>s+r.eligible,0);
+      const yrPct = yrEl ? Math.round((yrPl/yrEl)*100) : 0;
+      return `
+      <div class="data-table-card">
+        <div class="dtc-header"><div class="dtc-title">📅 ${yr} Placement Report</div><span class="dtc-badge">${yrPct}% placed · ${yrPl}/${yrEl} students</span></div>
+        <div class="table-scroll">
+          <table class="dt">
+            <thead>
+              <tr><th>Branch / Department</th><th>Course</th><th>Placed / Eligible</th><th>Placement %</th><th>Highest CTC</th><th>Average CTC</th><th>Median CTC</th><th>Intl.</th><th>PPO</th><th>Top Recruiters</th></tr>
+            </thead>
+            <tbody>
+              ${yrRows.map(r => {
+                const pct = r.eligible ? Math.round((r.placed/r.eligible)*100) : 0;
+                const pc = pClass(pct);
+                return `<tr>
+                  <td style="font-weight:600;min-width:180px">${r.branch}</td>
+                  <td><span class="tag Other">${r.course}</span></td>
+                  <td>${r.placed} / ${r.eligible}</td>
+                  <td><div class="pct-bar-wrap"><div class="pct-track"><div class="pct-fill ${pc}" style="width:${pct}%"></div></div><span class="pct-label ${pc}">${pct}%</span></div></td>
+                  <td class="ctc-high">${r.highCTC}</td><td class="ctc-avg">${r.avgCTC}</td>
+                  <td style="color:var(--ink-soft)">${r.medCTC}</td>
+                  <td style="font-family:'Space Grotesk';font-weight:600;color:var(--indigo)">${r.intlOffers||0}</td>
+                  <td style="font-family:'Space Grotesk';font-weight:600;color:var(--green)">${r.ppoOffers||0}</td>
+                  <td style="font-size:12px;color:var(--ink-soft);min-width:200px">${r.topRecruiters.join(', ')}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }).join('')}`;
 }
 
 /* ═══════════════════════════════════════
@@ -1768,20 +1984,88 @@ function renderPlacements() {
 ═══════════════════════════════════════ */
 function renderCutoffs() {
   const inst = DB.institutions.find(i => i.id === currentInstId);
+  const allData = (DB.cutoffs[currentInstId] || []);
+  const years    = ['All', ...[...new Set(allData.map(d=>d.year))].sort((a,b)=>b-a)];
+  const branches = ['All', ...inst.departments.filter(d => allData.some(r=>r.branch===d))];
+  const cats     = ['All', ...[...new Set(allData.map(d=>d.category))]];
+
   document.getElementById('colMainContent').innerHTML = `
-    <div class="overview-section">
-      <h3>Branch-wise Closing Ranks / Cutoffs (2024)</h3>
-      ${Object.entries(inst.cutoffs).map(([dept, cut]) => `
-        <div class="cutoff-item">
-          <div class="cutoff-dept">${dept}</div>
-          <div class="cutoff-val">🎯 ${cut}</div>
+    <div class="data-page-wrap">
+      <div class="filter-bar-box">
+        <div class="filter-bar-title">🔽 Filter Cutoffs</div>
+        <div class="filter-grid">
+          <div class="filter-item">
+            <label>Academic Year</label>
+            <select id="cfYear" onchange="cutoffFilters.year=this.value;updateCutoffTable()">
+              ${years.map(y=>`<option value="${y}">${y==='All'?'All Years':y}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Branch / Department</label>
+            <select id="cfBranch" onchange="cutoffFilters.branch=this.value;updateCutoffTable()">
+              ${branches.map(b=>`<option value="${b}">${b==='All'?'All Branches':b}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-item">
+            <label>Category</label>
+            <select id="cfCat" onchange="cutoffFilters.category=this.value;updateCutoffTable()">
+              ${cats.map(c=>`<option value="${c}">${c==='All'?'All Categories':c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="filter-item" style="display:flex;align-items:flex-end">
+            <button onclick="Object.assign(cutoffFilters,{year:'All',branch:'All',category:'All'}); document.getElementById('cfYear').value='All'; document.getElementById('cfBranch').value='All'; document.getElementById('cfCat').value='All'; updateCutoffTable()" style="padding:10px 18px;border:1.5px solid var(--line);border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--paper);cursor:pointer;width:100%;transition:all .15s" onmouseover="this.style.borderColor='var(--indigo)';this.style.color='var(--indigo)';this.style.background='var(--indigo-tint)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--ink-soft)';this.style.background='var(--paper)'">↺ Reset Filters</button>
+          </div>
         </div>
-      `).join('')}
-    </div>
-    <div class="overview-section" style="background:var(--indigo-tint); border:1.5px solid #D2D6FA; border-radius:var(--r); padding:20px; margin-bottom:0">
-      <p style="font-size:14px; color:var(--indigo-deep);">ℹ️ These are closing ranks for General category (home state for NITs). Cutoffs vary significantly across categories and years. Data sourced from JoSAA / institute sources for 2024 admission cycle.</p>
-    </div>
-  `;
+      </div>
+      <div id="cutoffTableArea"></div>
+    </div>`;
+  updateCutoffTable();
+}
+
+function updateCutoffTable() {
+  let rows = (DB.cutoffs[currentInstId] || []);
+  if (cutoffFilters.year !== 'All') rows = rows.filter(r => r.year === cutoffFilters.year);
+  if (cutoffFilters.branch !== 'All') rows = rows.filter(r => r.branch === cutoffFilters.branch);
+  if (cutoffFilters.category !== 'All') rows = rows.filter(r => r.category === cutoffFilters.category);
+
+  const area = document.getElementById('cutoffTableArea');
+  if (!rows.length) {
+    area.innerHTML = `<div class="no-data"><div class="icon">🔍</div><p>No cutoff data for selected filters.</p></div>`;
+    return;
+  }
+
+  const byYear = {};
+  rows.forEach(r => (byYear[r.year] = byYear[r.year]||[]).push(r));
+  const isRank = !!rows[0].closeRank;
+
+  area.innerHTML = Object.keys(byYear).sort((a,b)=>b-a).map(yr => {
+    const yrRows = byYear[yr];
+    return `
+    <div class="data-table-card">
+      <div class="dtc-header"><div class="dtc-title">📅 ${yr} Admission Cutoffs</div><span class="dtc-badge">${yrRows.length} branch${yrRows.length>1?'es':''}</span></div>
+      <div class="table-scroll">
+        <table class="dt">
+          <thead>
+            <tr><th>Branch / Department</th><th>Category</th><th>Exam</th>${isRank ? `<th>Opening Rank</th><th>Closing Rank</th><th>vs Last Year</th>` : `<th>Opening %ile</th><th>Closing %ile</th><th>vs Last Year</th>`}</tr>
+          </thead>
+          <tbody>
+            ${yrRows.map(r => {
+              const trend = isRank
+                ? (r.prevClose && r.closeRank < r.prevClose ? `<span class="trend-down trend-icon">▼ ${r.prevClose-r.closeRank} ranks easier</span>` : r.prevClose && r.closeRank > r.prevClose ? `<span class="trend-up trend-icon">▲ ${r.closeRank-r.prevClose} ranks tougher</span>` : '—')
+                : (r.prevPct ? (parseFloat(r.percentile) < parseFloat(r.prevPct) ? `<span class="trend-down trend-icon">▼ Easier</span>` : `<span class="trend-up trend-icon">▲ Tougher</span>`) : '—');
+              return `<tr>
+                <td style="font-weight:600;max-width:220px">${r.branch}</td>
+                <td><span class="cat-pill cat-${r.category.replace('-','')}">${r.category}</span></td>
+                <td style="color:var(--ink-soft);font-size:13px">${r.exam}</td>
+                ${isRank ? `<td class="rank-open">${r.openRank ? 'AIR '+r.openRank : '—'}</td><td class="rank-val">${r.closeRank ? 'AIR '+r.closeRank : '—'}</td>` : `<td class="rank-open">${r.openPct ? r.openPct+' %ile' : '—'}</td><td class="rank-val">${r.percentile ? r.percentile+' %ile' : '—'}</td>`}
+                <td style="font-size:13px">${trend}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 /* ═══════════════════════════════════════
@@ -1807,49 +2091,94 @@ document.getElementById('authSubmit').onclick = () => {
 /* ═══════════════════════════════════════
    WRITE REVIEW MODAL
 ═══════════════════════════════════════ */
+let selectedCourse = 'B.Tech';
+
 function openReviewModal() {
   const inst = DB.institutions.find(i => i.id === currentInstId);
+  
+  // Clear all text inputs
+  ['rvName','rvEmail','rvContact','rvRank','rvScore','rvCGPA'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.value='';
+  });
+  
   document.getElementById('rvInstName').value = inst.name;
-  document.querySelectorAll('#reviewScrim input:not(#rvInstName), #reviewScrim textarea').forEach(el => el.value = '');
-  currentDraftRating = 5; updateStarsUI();
+
+  // Populate branch dropdown from institute's actual departments
+  const branchSel = document.getElementById('rvBranch');
+  if (branchSel) {
+    branchSel.innerHTML = inst.departments.map(d => `<option value="${d}">${d}</option>`).join('');
+  }
+
+  // Reset course picker
+  selectedCourse = 'B.Tech';
+  document.querySelectorAll('.course-btn').forEach(b => b.classList.toggle('selected', b.dataset.val === 'B.Tech'));
+
+  // Reset Stars
+  currentDraftRating = 5; 
+  updateStarsUI();
+  
+  // Open Modal
   document.getElementById('reviewScrim').classList.add('open');
 }
 
+// Course picker button logic
+document.querySelectorAll('.course-btn').forEach(btn => {
+  btn.onclick = () => {
+    selectedCourse = btn.dataset.val;
+    document.querySelectorAll('.course-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  };
+});
+
+// Star rating logic
 const starBtns = document.querySelectorAll('#rvRatingStars button');
 starBtns.forEach(btn => {
-  btn.onclick = () => { currentDraftRating = parseInt(btn.dataset.v); updateStarsUI(); };
+  btn.onclick = (e) => { 
+    e.preventDefault(); 
+    currentDraftRating = parseInt(btn.dataset.v); 
+    updateStarsUI(); 
+  };
 });
+
 function updateStarsUI() {
   starBtns.forEach(b => b.classList.toggle('on', parseInt(b.dataset.v) <= currentDraftRating));
 }
-updateStarsUI();
 
+// Submission logic
 document.getElementById('rvSubmit').onclick = () => {
-  const name = document.getElementById('rvName').value.trim() || 'Anonymous';
-  const branch = document.getElementById('rvBranch').value.trim() || 'General';
-  const exam = document.getElementById('rvExam').value;
-  const rank = document.getElementById('rvRank').value;
-  const score = document.getElementById('rvScore').value;
-  const pros = document.getElementById('rvPros').value.trim() || 'None specified.';
-  const cons = document.getElementById('rvCons').value.trim() || 'None specified.';
-  const body = document.getElementById('rvBody').value.trim() || 'No detailed review provided.';
-  const batch = parseInt(document.getElementById('rvBatch').value) || new Date().getFullYear();
+  const name   = document.getElementById('rvName').value.trim() || 'Anonymous';
+  const branch = document.getElementById('rvBranch').value;
+  const passoutYear = document.getElementById('rvPassoutYear').value || 'Currently Enrolled';
+  const exam   = document.getElementById('rvExam').value;
+  const rank   = document.getElementById('rvRank').value;
+  const score  = document.getElementById('rvScore').value;
+  const cgpa   = document.getElementById('rvCGPA').value;
+  const pros   = document.getElementById('rvPros').value.trim() || 'Not specified.';
+  const cons   = document.getElementById('rvCons').value.trim() || 'Not specified.';
+  const body   = document.getElementById('rvBody').value.trim() || 'No detailed review provided.';
 
   if (!document.getElementById('rvPros').value.trim() || !document.getElementById('rvBody').value.trim()) {
-    toast('Please fill in Pros and your Overall Experience!'); return;
+    toast('Please fill in Pros and your Overall Experience!'); 
+    return;
   }
 
+  // Push to DB
   DB.reviews.unshift({
-    id: Date.now(), instId: currentInstId, rating: currentDraftRating,
-    exam, rank, score, pros, cons, body, branch, batch,
-    date: new Date().toISOString().slice(0, 10), author: name, helpful: 0
+    id: Date.now(), 
+    instId: currentInstId, 
+    rating: currentDraftRating, 
+    course: selectedCourse, 
+    batch: passoutYear, // Map passoutYear to batch so the new_page review UI displays it correctly
+    exam, rank, score, cgpa, pros, cons, body, branch,
+    date: new Date().toISOString().slice(0, 10), 
+    author: name, 
+    helpful: 0
   });
 
   closeModals();
-  renderCollegePage();
+  renderCollegePage(); // Refreshes the active view to show the new review
   toast('Your review has been published!');
 };
-
 /* ═══════════════════════════════════════
    UTILITIES
 ═══════════════════════════════════════ */
